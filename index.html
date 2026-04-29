@@ -69,6 +69,354 @@
         .header-buttons {
             display: flex;
             gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #374151;
+            min-width: 200px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+            border-radius: 0.5rem;
+            padding: 0.5rem;
+        }
+
+        .dropdown-content button {
+            width: 100%;
+            text-align: left;
+            background-color: #4b5563;
+            margin-bottom: 0.25rem;
+        }
+
+        .dropdown-content button:last-child {
+            margin-bottom: 0;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.7);
+        }
+
+        .modal-content {
+            background-color: #1f2937;
+            margin: 5% auto;
+            padding: 1.5rem;
+            border: 1px solid #4b5563;
+            border-radius: 0.75rem;
+            width: 80%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: white;
+            text-decoration: none;
+        }
+
+        .modal-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-section h3 {
+            margin-bottom: 0.75rem;
+            color: #9ca3af;
+        }
+
+        .diff-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .diff-panel {
+            background-color: #111827;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .diff-removed {
+            background-color: rgba(220, 38, 38, 0.2);
+            color: #fca5a5;
+            padding-left: 0.25rem;
+            border-left: 3px solid #dc2626;
+        }
+
+        .diff-added {
+            background-color: rgba(16, 185, 129, 0.2);
+            color: #6ee7b7;
+            padding-left: 0.25rem;
+            border-left: 3px solid #10b981;
+        }
+
+        .diff-unchanged {
+            color: #9ca3af;
+            padding-left: 0.25rem;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            margin-top: 1rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0.5rem;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #4b5563;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background-color: #111827;
+            border-radius: 0.5rem;
+            border-left: 3px solid #3b82f6;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.25rem;
+            top: 1.25rem;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #3b82f6;
+            border: 2px solid #1f2937;
+        }
+
+        .timeline-item h4 {
+            margin-bottom: 0.5rem;
+            color: #e5e7eb;
+        }
+
+        .timeline-item p {
+            margin-bottom: 0.5rem;
+            color: #9ca3af;
+            font-size: 0.875rem;
+        }
+
+        .timeline-item .diff-summary {
+            font-size: 0.75rem;
+            color: #6b7280;
+            margin-top: 0.5rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .modal-actions button {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background-color: #3b82f6;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2563eb;
+        }
+
+        .btn-secondary {
+            background-color: #4b5563;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #6b7280;
+        }
+
+        .btn-danger {
+            background-color: #dc2626;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #b91c1c;
+        }
+
+        .tab-container {
+            display: flex;
+            overflow-x: auto;
+            background-color: #1f2937;
+            border-bottom: 1px solid #374151;
+            padding: 0.5rem 1rem;
+            gap: 0.25rem;
+        }
+
+        .tab {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background-color: #374151;
+            border-radius: 0.5rem 0.5rem 0 0;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .tab.active {
+            background-color: #4b5563;
+            border-bottom: 2px solid #3b82f6;
+        }
+
+        .tab:hover {
+            background-color: #4b5563;
+        }
+
+        .tab .tab-name {
+            max-width: 100px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .tab .tab-close {
+            background: none;
+            border: none;
+            color: #9ca3af;
+            cursor: pointer;
+            padding: 0.1rem 0.3rem;
+            border-radius: 0.25rem;
+            font-size: 1rem;
+        }
+
+        .tab .tab-close:hover {
+            background-color: #dc2626;
+            color: white;
+        }
+
+        .new-tab-btn {
+            background-color: #1f2937;
+            border: 1px dashed #4b5563;
+            color: #9ca3af;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .new-tab-btn:hover {
+            background-color: #374151;
+            color: #e5e7eb;
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 1rem;
+            right: 1rem;
+            background-color: #10b981;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transition: opacity 0.3s;
+            z-index: 1000;
+        }
+
+        .notification.error {
+            background-color: #dc2626;
+        }
+
+        .notification.warning {
+            background-color: #f59e0b;
+        }
+
+        .notification.info {
+            background-color: #3b82f6;
+        }
+
+        .ai-suggestions {
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: #111827;
+            border-radius: 0.5rem;
+            border-left: 3px solid #8b5cf6;
+        }
+
+        .ai-suggestions h4 {
+            margin-bottom: 0.75rem;
+            color: #e5e7eb;
+            font-size: 1rem;
+        }
+
+        .ai-suggestions .suggestion-item {
+            padding: 0.75rem;
+            background-color: #1f2937;
+            border-radius: 0.5rem;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .ai-suggestions .suggestion-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .ai-suggestions .suggestion-item:hover {
+            background-color: #374151;
+        }
+
+        .ai-suggestions .suggestion-item .suggestion-label {
+            font-weight: 500;
+            color: #e5e7eb;
+            margin-bottom: 0.25rem;
+        }
+
+        .ai-suggestions .suggestion-item .suggestion-content {
+            color: #9ca3af;
+            font-size: 0.875rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
         button {
@@ -424,6 +772,113 @@
                     <h1>Markdown Live Previewer</h1>
                 </div>
                 <div class="header-buttons">
+                    <div class="dropdown">
+                        <button id="formatBtn">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                            </svg>
+                            智能排版
+                        </button>
+                        <div class="dropdown-content">
+                            <button id="formatAllBtn">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                一键智能排版
+                            </button>
+                            <button id="formatSpacingBtn">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                                </svg>
+                                中英文混排空格修正
+                            </button>
+                            <button id="formatPunctuationBtn">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                                </svg>
+                                全角半角标点规范
+                            </button>
+                            <button id="formatIndentBtn">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                                </svg>
+                                段落首行缩进
+                            </button>
+                            <button id="formatEmptyLinesBtn">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                                </svg>
+                                冗余空行去除
+                            </button>
+                            <button id="formatTableBtn">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                </svg>
+                                表格智能对齐
+                            </button>
+                            <button id="checkHeadingBtn">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                标题层级检查
+                            </button>
+                            <button id="formatListBtn">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+                                </svg>
+                                列表嵌套规整
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="dropdown">
+                        <button id="aiBtn">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                            </svg>
+                            AI辅助
+                        </button>
+                        <div class="dropdown-content">
+                            <button id="aiPolishBtn">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg>
+                                文案润色
+                            </button>
+                            <button id="aiOptimizeBtn">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                                </svg>
+                                语句优化
+                            </button>
+                            <button id="aiSyntaxBtn">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                                </svg>
+                                Markdown语法推荐
+                            </button>
+                            <button id="aiSummaryBtn">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                                内容摘要
+                            </button>
+                            <button id="aiKeywordsBtn">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+                                </svg>
+                                关键词提取
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button id="versionBtn">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        版本历史
+                    </button>
+                    
                     <button id="clearBtn">
                         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
@@ -440,6 +895,16 @@
             </div>
         </div>
     </header>
+
+    <!-- Tab Container -->
+    <div class="tab-container" id="tabContainer">
+        <button class="new-tab-btn" id="newTabBtn">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+            </svg>
+            新建标签页
+        </button>
+    </div>
 
     <!-- Main Content -->
     <main>
@@ -488,22 +953,87 @@ Try it out!"
         </div>
     </main>
 
+    <!-- Version History Modal -->
+    <div id="versionModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="versionModalClose">&times;</span>
+            <h2>版本历史</h2>
+            <div class="modal-section">
+                <h3>编辑快照时间轴</h3>
+                <div id="versionTimeline" class="timeline">
+                    <p style="color: #9ca3af; text-align: center; padding: 2rem;">暂无版本历史</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Version Diff Modal -->
+    <div id="diffModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="diffModalClose">&times;</span>
+            <h2>版本差异对比</h2>
+            <div class="modal-section">
+                <h3 id="diffTitle">版本对比</h3>
+                <div class="diff-container">
+                    <div class="diff-panel">
+                        <h4 style="margin-bottom: 0.5rem; color: #fca5a5;">旧版本</h4>
+                        <div id="diffOldVersion"></div>
+                    </div>
+                    <div class="diff-panel">
+                        <h4 style="margin-bottom: 0.5rem; color: #6ee7b7;">新版本</h4>
+                        <div id="diffNewVersion"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button id="rollbackBtn" class="btn-primary">回滚到此版本</button>
+                <button id="diffCancelBtn" class="btn-secondary">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Suggestions Modal -->
+    <div id="aiModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="aiModalClose">&times;</span>
+            <h2 id="aiModalTitle">AI辅助</h2>
+            <div class="modal-section">
+                <div id="aiContent">
+                    <p style="color: #9ca3af;">处理中...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Heading Check Modal -->
+    <div id="headingCheckModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="headingCheckModalClose">&times;</span>
+            <h2>标题层级检查结果</h2>
+            <div class="modal-section">
+                <div id="headingCheckContent">
+                    <p style="color: #9ca3af;">检查中...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Footer -->
     <footer>
         <p>Made with ❤️ by Max Base using HTML, CSS, and JavaScript</p>
     </footer>
 
     <script>
-        function parseMarkdown(text) {
-            function escapeHtml(unsafe) {
-                return unsafe
-                    .replace(/&/g, "&amp;")
-                    .replace(/</g, "&lt;")
-                    .replace(/>/g, "&gt;")
-                    .replace(/"/g, "&quot;")
-                    .replace(/'/g, "&#039;");
-            }
+        function escapeHtml(unsafe) {
+            return unsafe
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
 
+        function parseMarkdown(text) {
             function highlightCode(code, lang) {
                 const escaped = escapeHtml(code);
                 
@@ -887,6 +1417,1573 @@ ${htmlContent}
                 exportBtn.click();
             }
         });
+
+        // ==================== 中文智能排版功能 ====================
+
+        // 中英文混排空格修正
+        function fixChineseEnglishSpacing(text) {
+            // 在中文和英文/数字之间添加空格
+            text = text.replace(/([\u4e00-\u9fa5])([a-zA-Z0-9])/g, '$1 $2');
+            text = text.replace(/([a-zA-Z0-9])([\u4e00-\u9fa5])/g, '$1 $2');
+            
+            // 中文与特殊符号之间的处理
+            text = text.replace(/([\u4e00-\u9fa5])([「」『』【】（）《》〈〉〔〕〖〗〘〙〚〛])/g, '$1$2');
+            text = text.replace(/([「」『』【】（）《》〈〉〔〕〖〗〘〙〚〛])([\u4e00-\u9fa5])/g, '$1$2');
+            
+            // 移除多余的空格
+            text = text.replace(/([\u4e00-\u9fa5])\s+([\u4e00-\u9fa5])/g, '$1$2');
+            
+            return text;
+        }
+
+        // 全角半角标点规范
+        function normalizePunctuation(text) {
+            // 全角转半角映射
+            const fullToHalf = {
+                '，': ',',
+                '。': '.',
+                '！': '!',
+                '？': '?',
+                '：': ':',
+                '；': ';',
+                '（': '(',
+                '）': ')',
+                '【': '[',
+                '】': ']',
+                '「': '"',
+                '」': '"',
+                '『': "'",
+                '』': "'",
+                '《': '<',
+                '》': '>',
+                '〈': '<',
+                '〉': '>',
+                '、': ',',
+                '…': '...',
+                '—': '-',
+                '～': '~',
+                '＠': '@',
+                '＃': '#',
+                '＄': '$',
+                '％': '%',
+                '＾': '^',
+                '＆': '&',
+                '＊': '*',
+                '（': '(',
+                '）': ')',
+                '＿': '_',
+                '＋': '+',
+                '＝': '=',
+                '｛': '{',
+                '｝': '}',
+                '｜': '|',
+                '＼': '\\',
+                '［': '[',
+                '］': ']',
+                '；': ';',
+                '：': ':',
+                '〃': '"',
+                '＇': "'",
+                '，': ',',
+                '。': '.',
+                '／': '/',
+                '？': '?',
+            };
+            
+            // 半角转全角映射（中文标点应该使用全角）
+            const halfToFull = {
+                ',': '，',
+                '.': '。',
+                '!': '！',
+                '?': '？',
+                ':': '：',
+                ';': '；',
+            };
+            
+            // 处理中文语境中的标点
+            // 首先，将所有全角标点转换为半角以便统一处理
+            for (const [full, half] of Object.entries(fullToHalf)) {
+                text = text.replace(new RegExp(full, 'g'), half);
+            }
+            
+            // 然后，根据语境决定使用全角还是半角
+            // 中文语境中使用全角标点
+            text = text.replace(/([\u4e00-\u9fa5])[,.!?;:]/g, function(match, p1) {
+                const punct = match.charAt(1);
+                return p1 + (halfToFull[punct] || punct);
+            });
+            
+            text = text.replace(/[,.!?;:]([\u4e00-\u9fa5])/g, function(match, p1) {
+                const punct = match.charAt(0);
+                return (halfToFull[punct] || punct) + p1;
+            });
+            
+            // 英文语境中保持半角标点
+            // 确保数字和英文之间的标点是半角
+            text = text.replace(/([a-zA-Z0-9])[，。！？：；]/g, function(match, p1) {
+                const punct = match.charAt(1);
+                const fullToHalfMap = {
+                    '，': ',',
+                    '。': '.',
+                    '！': '!',
+                    '？': '?',
+                    '：': ':',
+                    '；': ';',
+                };
+                return p1 + (fullToHalfMap[punct] || punct);
+            });
+            
+            text = text.replace(/[，。！？：；]([a-zA-Z0-9])/g, function(match, p1) {
+                const punct = match.charAt(0);
+                const fullToHalfMap = {
+                    '，': ',',
+                    '。': '.',
+                    '！': '!',
+                    '？': '?',
+                    '：': ':',
+                    '；': ';',
+                };
+                return (fullToHalfMap[punct] || punct) + p1;
+            });
+            
+            return text;
+        }
+
+        // 段落首行缩进
+        function addParagraphIndent(text) {
+            const lines = text.split('\n');
+            const result = [];
+            
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i];
+                
+                // 跳过空行、标题、列表、代码块等
+                if (line.trim() === '' ||
+                    line.startsWith('#') ||
+                    line.startsWith('- ') ||
+                    line.startsWith('* ') ||
+                    line.startsWith('+ ') ||
+                    line.match(/^\d+\./) ||
+                    line.startsWith('>') ||
+                    line.startsWith('```') ||
+                    line.startsWith('    ') ||
+                    line.startsWith('\t') ||
+                    line.startsWith('|')) {
+                    result.push(line);
+                    continue;
+                }
+                
+                // 检查是否是段落的开始（上一行是空行或标题或列表等）
+                const prevLine = i > 0 ? lines[i - 1] : '';
+                const isParagraphStart = i === 0 || 
+                    prevLine.trim() === '' || 
+                    prevLine.startsWith('#') || 
+                    prevLine.startsWith('- ') || 
+                    prevLine.startsWith('* ') || 
+                    prevLine.startsWith('+ ') || 
+                    prevLine.match(/^\d+\./) || 
+                    prevLine.startsWith('>') || 
+                    prevLine.startsWith('```');
+                
+                if (isParagraphStart && !line.startsWith('　') && !line.startsWith('  ')) {
+                    // 添加两个全角空格作为首行缩进
+                    result.push('　　' + line);
+                } else {
+                    result.push(line);
+                }
+            }
+            
+            return result.join('\n');
+        }
+
+        // 冗余空行去除
+        function removeRedundantEmptyLines(text) {
+            // 将多个连续空行替换为单个空行
+            text = text.replace(/\n{3,}/g, '\n\n');
+            
+            // 移除开头和结尾的空行
+            text = text.trim();
+            
+            return text;
+        }
+
+        // 表格智能对齐
+        function alignTables(text) {
+            // 匹配表格的正则表达式
+            const tableRegex = /(\|.+\|\n)+\|[-:| ]+\|\n(\|.+\|\n?)+/g;
+            
+            return text.replace(tableRegex, function(table) {
+                const lines = table.trim().split('\n');
+                const rows = [];
+                
+                // 解析每一行
+                for (const line of lines) {
+                    const cells = line.split('|').map(cell => cell.trim());
+                    // 移除开头和结尾的空单元格
+                    if (cells[0] === '') cells.shift();
+                    if (cells[cells.length - 1] === '') cells.pop();
+                    rows.push(cells);
+                }
+                
+                if (rows.length < 2) return table;
+                
+                // 计算每列的最大宽度
+                const colWidths = [];
+                for (let i = 0; i < rows[0].length; i++) {
+                    let maxWidth = 0;
+                    for (const row of rows) {
+                        if (row[i]) {
+                            const width = getDisplayWidth(row[i]);
+                            if (width > maxWidth) maxWidth = width;
+                        }
+                    }
+                    colWidths.push(maxWidth);
+                }
+                
+                // 重新格式化表格
+                const formattedLines = [];
+                
+                for (let rowIndex = 0; rowIndex < rows.length; rowIndex++) {
+                    const row = rows[rowIndex];
+                    const formattedCells = [];
+                    
+                    for (let colIndex = 0; colIndex < colWidths.length; colIndex++) {
+                        const cell = row[colIndex] || '';
+                        const width = colWidths[colIndex];
+                        
+                        if (rowIndex === 1) {
+                            // 分隔行
+                            let separator = '';
+                            if (cell.startsWith(':') && cell.endsWith(':')) {
+                                separator = ':' + '-'.repeat(width - 2) + ':';
+                            } else if (cell.startsWith(':')) {
+                                separator = ':' + '-'.repeat(width - 1);
+                            } else if (cell.endsWith(':')) {
+                                separator = '-'.repeat(width - 1) + ':';
+                            } else {
+                                separator = '-'.repeat(width);
+                            }
+                            formattedCells.push(separator);
+                        } else {
+                            // 内容行
+                            const padding = width - getDisplayWidth(cell);
+                            const paddedCell = cell + ' '.repeat(padding);
+                            formattedCells.push(paddedCell);
+                        }
+                    }
+                    
+                    formattedLines.push('| ' + formattedCells.join(' | ') + ' |');
+                }
+                
+                return formattedLines.join('\n') + '\n';
+            });
+        }
+
+        // 计算字符串的显示宽度（中文字符占2个宽度）
+        function getDisplayWidth(str) {
+            let width = 0;
+            for (const char of str) {
+                // 中文字符、全角字符等占2个宽度
+                if (char.charCodeAt(0) > 127 || 
+                    char.match(/[\u3000-\u303F\uFF00-\uFFEF]/)) {
+                    width += 2;
+                } else {
+                    width += 1;
+                }
+            }
+            return width;
+        }
+
+        // 检查标题层级
+        function checkHeadings(text) {
+            const lines = text.split('\n');
+            const issues = [];
+            let prevLevel = 0;
+            
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i];
+                const headingMatch = line.match(/^(#{1,6})\s/);
+                
+                if (headingMatch) {
+                    const level = headingMatch[1].length;
+                    
+                    // 检查是否跳级
+                    if (prevLevel > 0 && level > prevLevel + 1) {
+                        issues.push({
+                            line: i + 1,
+                            type: 'jump',
+                            message: `标题层级跳级：从 H${prevLevel} 跳到 H${level}`,
+                            content: line
+                        });
+                    }
+                    
+                    // 检查是否有多个H1
+                    if (level === 1) {
+                        const h1Count = lines.filter(l => l.match(/^#\s/)).length;
+                        if (h1Count > 1) {
+                            issues.push({
+                                line: i + 1,
+                                type: 'multiple_h1',
+                                message: `存在多个 H1 标题（第 ${h1Count} 个）`,
+                                content: line
+                            });
+                        }
+                    }
+                    
+                    prevLevel = level;
+                }
+            }
+            
+            return issues;
+        }
+
+        // 列表嵌套自动规整
+        function normalizeListNesting(text) {
+            const lines = text.split('\n');
+            const result = [];
+            let inCodeBlock = false;
+            let inBlockquote = false;
+            
+            for (let i = 0; i < lines.length; i++) {
+                let line = lines[i];
+                
+                // 检查是否进入或退出代码块
+                if (line.trim().startsWith('```')) {
+                    inCodeBlock = !inCodeBlock;
+                    result.push(line);
+                    continue;
+                }
+                
+                if (inCodeBlock) {
+                    result.push(line);
+                    continue;
+                }
+                
+                // 检查是否是块引用
+                if (line.trim().startsWith('>')) {
+                    inBlockquote = true;
+                    result.push(line);
+                    continue;
+                } else {
+                    inBlockquote = false;
+                }
+                
+                // 处理列表项
+                const listMatch = line.match(/^(\s*)([-*+]|\d+\.)\s+(.*)$/);
+                
+                if (listMatch) {
+                    let indent = listMatch[1];
+                    const marker = listMatch[2];
+                    const content = listMatch[3];
+                    
+                    // 标准化缩进：使用4个空格
+                    let indentLevel = 0;
+                    if (indent.includes('\t')) {
+                        indentLevel = indent.split('\t').length - 1;
+                    } else {
+                        indentLevel = Math.floor(indent.length / 4);
+                    }
+                    
+                    const newIndent = '    '.repeat(indentLevel);
+                    result.push(newIndent + marker + ' ' + content);
+                } else {
+                    // 非列表行，保持原样
+                    result.push(line);
+                }
+            }
+            
+            return result.join('\n');
+        }
+
+        // 一键智能排版
+        function smartFormat(text) {
+            let result = text;
+            
+            // 按照合理的顺序应用排版规则
+            result = fixChineseEnglishSpacing(result);
+            result = normalizePunctuation(result);
+            result = removeRedundantEmptyLines(result);
+            result = alignTables(result);
+            result = normalizeListNesting(result);
+            result = addParagraphIndent(result);
+            
+            return result;
+        }
+
+        // ==================== 纯前端离线轻AI辅助功能 ====================
+
+        // 文案润色（基于规则的简单实现）
+        function polishText(text) {
+            const suggestions = [];
+            
+            // 检查常见的冗余词汇
+            const redundantWords = [
+                { pattern: /非常/g, suggestion: '考虑移除或替换为更具体的形容词', examples: ['非常好', '非常重要'] },
+                { pattern: /很/g, suggestion: '考虑使用更精确的描述词', examples: ['很好', '很快'] },
+                { pattern: /真的/g, suggestion: '考虑移除，使表达更简洁', examples: ['真的很棒', '真的重要'] },
+                { pattern: /其实/g, suggestion: '考虑移除，避免口语化', examples: ['其实', '其实是'] },
+                { pattern: /基本上/g, suggestion: '考虑移除，使表达更确定', examples: ['基本上', '基本上是'] },
+                { pattern: /大概/g, suggestion: '如果是确定的内容，考虑移除', examples: ['大概', '大概是'] },
+                { pattern: /可能/g, suggestion: '如果是确定的内容，考虑移除', examples: ['可能', '可能是'] },
+                { pattern: /也许/g, suggestion: '如果是确定的内容，考虑移除', examples: ['也许', '也许是'] },
+            ];
+            
+            for (const rule of redundantWords) {
+                const matches = text.match(rule.pattern);
+                if (matches) {
+                    suggestions.push({
+                        type: 'redundant',
+                        title: '发现冗余词汇',
+                        description: `发现 ${matches.length} 处可能的冗余词汇`,
+                        suggestion: rule.suggestion,
+                        examples: rule.examples
+                    });
+                }
+            }
+            
+            // 检查句子长度
+            const sentences = text.split(/[。！？\n]+/);
+            const longSentences = sentences.filter(s => getDisplayWidth(s) > 80);
+            
+            if (longSentences.length > 0) {
+                suggestions.push({
+                    type: 'sentence_length',
+                    title: '长句子建议',
+                    description: `发现 ${longSentences.length} 个较长的句子`,
+                    suggestion: '建议将长句子拆分为多个短句，提高可读性',
+                    examples: longSentences.slice(0, 3).map(s => s.substring(0, 50) + '...')
+                });
+            }
+            
+            // 检查被动语态
+            const passivePatterns = [
+                /被[\u4e00-\u9fa5]+/g,
+                /受到[\u4e00-\u9fa5]+/g,
+                /得到[\u4e00-\u9fa5]+/g,
+            ];
+            
+            for (const pattern of passivePatterns) {
+                const matches = text.match(pattern);
+                if (matches) {
+                    suggestions.push({
+                        type: 'passive',
+                        title: '被动语态建议',
+                        description: `发现 ${matches.length} 处被动语态表达`,
+                        suggestion: '考虑使用主动语态，使表达更直接有力',
+                        examples: matches.slice(0, 3)
+                    });
+                    break;
+                }
+            }
+            
+            // 检查重复词汇
+            const words = text.match(/[\u4e00-\u9fa5]{2,}/g) || [];
+            const wordCount = {};
+            
+            for (const word of words) {
+                wordCount[word] = (wordCount[word] || 0) + 1;
+            }
+            
+            const repeatedWords = Object.entries(wordCount)
+                .filter(([word, count]) => count >= 3 && word.length >= 2)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 5);
+            
+            if (repeatedWords.length > 0) {
+                suggestions.push({
+                    type: 'repetition',
+                    title: '词汇重复建议',
+                    description: `发现 ${repeatedWords.length} 个高频重复词汇`,
+                    suggestion: '考虑使用同义词或不同的表达方式',
+                    examples: repeatedWords.map(([word, count]) => `${word} (${count}次)`)
+                });
+            }
+            
+            return suggestions;
+        }
+
+        // 语句优化
+        function optimizeSentences(text) {
+            const suggestions = [];
+            
+            // 检查常见的口语化表达
+            const colloquialisms = [
+                { pattern: /啥/g, suggestion: '使用"什么"更正式' },
+                { pattern: /咋/g, suggestion: '使用"怎么"更正式' },
+                { pattern: /啥子/g, suggestion: '使用"什么"更正式' },
+                { pattern: /呗/g, suggestion: '考虑移除，使表达更正式' },
+                { pattern: /哈/g, suggestion: '考虑移除，使表达更正式' },
+                { pattern: /哦/g, suggestion: '考虑移除，使表达更正式' },
+                { pattern: /啦/g, suggestion: '考虑移除，使表达更正式' },
+                { pattern: /呢/g, suggestion: '考虑移除，使表达更简洁' },
+            ];
+            
+            for (const rule of colloquialisms) {
+                const matches = text.match(rule.pattern);
+                if (matches) {
+                    suggestions.push({
+                        type: 'colloquial',
+                        title: '口语化表达',
+                        description: `发现 ${matches.length} 处口语化表达`,
+                        suggestion: rule.suggestion,
+                        examples: []
+                    });
+                }
+            }
+            
+            // 检查歧义表达
+            const ambiguousPatterns = [
+                { pattern: /他.*她/g, suggestion: '考虑明确指代对象，避免混淆' },
+                { pattern: /他们.*她们/g, suggestion: '考虑明确指代对象，避免混淆' },
+                { pattern: /它.*他/g, suggestion: '考虑明确指代对象，避免混淆' },
+            ];
+            
+            for (const rule of ambiguousPatterns) {
+                const matches = text.match(rule.pattern);
+                if (matches) {
+                    suggestions.push({
+                        type: 'ambiguous',
+                        title: '歧义表达',
+                        description: `发现 ${matches.length} 处可能的歧义表达`,
+                        suggestion: rule.suggestion,
+                        examples: matches.slice(0, 3)
+                    });
+                }
+            }
+            
+            // 检查数字和单位
+            const numberPatterns = [
+                { pattern: /\d+[个只条件项点等]/g, suggestion: '考虑使用更具体的单位' },
+            ];
+            
+            for (const rule of numberPatterns) {
+                const matches = text.match(rule.pattern);
+                if (matches) {
+                    suggestions.push({
+                        type: 'units',
+                        title: '单位表达',
+                        description: `发现 ${matches.length} 处单位表达`,
+                        suggestion: rule.suggestion,
+                        examples: matches.slice(0, 3)
+                    });
+                }
+            }
+            
+            return suggestions;
+        }
+
+        // Markdown语法智能推荐
+        function suggestMarkdownSyntax(text) {
+            const suggestions = [];
+            
+            // 检查是否有标题层级问题
+            const headingIssues = checkHeadings(text);
+            if (headingIssues.length > 0) {
+                suggestions.push({
+                    type: 'heading',
+                    title: '标题层级问题',
+                    description: `发现 ${headingIssues.length} 个标题层级问题`,
+                    suggestion: '建议修正标题层级，使文档结构更清晰',
+                    examples: headingIssues.map(h => `第${h.line}行: ${h.message}`)
+                });
+            }
+            
+            // 检查列表格式
+            const lines = text.split('\n');
+            let listIndentIssues = 0;
+            
+            for (const line of lines) {
+                if (line.match(/^\s*[-*+]\s/) || line.match(/^\s*\d+\.\s/)) {
+                    const indent = line.match(/^(\s*)/)[1];
+                    if (indent.includes('\t') && indent.length % 4 !== 0) {
+                        listIndentIssues++;
+                    }
+                }
+            }
+            
+            if (listIndentIssues > 0) {
+                suggestions.push({
+                    type: 'list',
+                    title: '列表格式建议',
+                    description: `发现 ${listIndentIssues} 个列表缩进问题`,
+                    suggestion: '建议使用4个空格作为列表缩进',
+                    examples: []
+                });
+            }
+            
+            // 检查表格格式
+            const tableMatch = text.match(/\|.+\|\n\|[-:| ]+\|/g);
+            if (tableMatch) {
+                for (const table of tableMatch) {
+                    const headerCells = table.split('\n')[0].split('|').filter(c => c.trim());
+                    const separatorCells = table.split('\n')[1].split('|').filter(c => c.trim());
+                    
+                    if (headerCells.length !== separatorCells.length) {
+                        suggestions.push({
+                            type: 'table',
+                            title: '表格格式问题',
+                            description: '发现表格分隔线与表头列数不一致',
+                            suggestion: '建议确保表格分隔线与表头列数一致',
+                            examples: []
+                        });
+                        break;
+                    }
+                }
+            }
+            
+            // 检查链接格式
+            const linkPattern = /\[([^\]]*)\]\(([^)]+)\)/g;
+            const links = text.match(linkPattern) || [];
+            
+            for (const link of links) {
+                const linkMatch = link.match(/\[([^\]]*)\]\(([^)]+)\)/);
+                if (linkMatch) {
+                    const url = linkMatch[2];
+                    if (!url.match(/^(http|https|ftp):\/\//) && 
+                        !url.match(/^mailto:/) && 
+                        !url.match(/^#/) &&
+                        !url.match(/^\./) &&
+                        !url.match(/^\//)) {
+                        suggestions.push({
+                            type: 'link',
+                            title: '链接格式建议',
+                            description: `发现可能的无效链接: ${url}`,
+                            suggestion: '建议检查链接格式，确保使用正确的协议',
+                            examples: [link]
+                        });
+                    }
+                }
+            }
+            
+            // 检查代码块格式
+            const codeBlockPattern = /```[\s\S]*?```/g;
+            const codeBlocks = text.match(codeBlockPattern) || [];
+            
+            for (const block of codeBlocks) {
+                if (!block.match(/```\w+/)) {
+                    suggestions.push({
+                        type: 'code',
+                        title: '代码块建议',
+                        description: '发现未指定语言的代码块',
+                        suggestion: '建议为代码块指定语言，如 ```javascript 或 ```python',
+                        examples: [block.substring(0, 50) + '...']
+                    });
+                    break;
+                }
+            }
+            
+            return suggestions;
+        }
+
+        // 内容摘要
+        function generateSummary(text) {
+            // 简单的摘要生成：提取标题和关键句子
+            const lines = text.split('\n');
+            const summary = [];
+            
+            // 提取所有标题
+            const headings = lines.filter(line => line.match(/^#{1,6}\s/));
+            
+            if (headings.length > 0) {
+                summary.push('文档结构：');
+                for (const heading of headings) {
+                    const level = heading.match(/^(#+)/)[1].length;
+                    const content = heading.replace(/^#+\s*/, '');
+                    const indent = '  '.repeat(level - 1);
+                    summary.push(`${indent}• ${content}`);
+                }
+            }
+            
+            // 提取关键句子（包含重要词汇的句子）
+            const importantWords = ['重要', '关键', '核心', '主要', '首先', '其次', '最后', '总结', '结论', '总之'];
+            const sentences = text.split(/[。！？\n]+/);
+            const keySentences = [];
+            
+            for (const sentence of sentences) {
+                for (const word of importantWords) {
+                    if (sentence.includes(word) && sentence.length > 10 && sentence.length < 200) {
+                        keySentences.push(sentence);
+                        break;
+                    }
+                }
+            }
+            
+            if (keySentences.length > 0) {
+                summary.push('\n关键内容：');
+                for (const sentence of keySentences.slice(0, 5)) {
+                    summary.push(`• ${sentence}。`);
+                }
+            }
+            
+            // 统计信息
+            const charCount = text.length;
+            const wordCount = (text.match(/[\u4e00-\u9fa5]/g) || []).length + 
+                             (text.match(/[a-zA-Z]+/g) || []).length;
+            const paragraphCount = text.split(/\n\n+/).length;
+            
+            summary.push(`\n文档统计：`);
+            summary.push(`• 字符数：${charCount}`);
+            summary.push(`• 字数：${wordCount}`);
+            summary.push(`• 段落数：${paragraphCount}`);
+            summary.push(`• 标题数：${headings.length}`);
+            
+            return summary.join('\n');
+        }
+
+        // 关键词提取
+        function extractKeywords(text) {
+            // 简单的关键词提取：基于词频和位置
+            const keywords = [];
+            
+            // 提取标题中的词汇
+            const headingPattern = /^#{1,6}\s+(.+)$/gm;
+            const headings = [];
+            let match;
+            
+            while ((match = headingPattern.exec(text)) !== null) {
+                headings.push(match[1]);
+            }
+            
+            // 提取加粗和斜体的词汇
+            const boldPattern = /\*\*([^*]+)\*\*/g;
+            const italicPattern = /\*([^*]+)\*/g;
+            const boldWords = [];
+            const italicWords = [];
+            
+            while ((match = boldPattern.exec(text)) !== null) {
+                boldWords.push(match[1]);
+            }
+            
+            while ((match = italicPattern.exec(text)) !== null) {
+                italicWords.push(match[1]);
+            }
+            
+            // 统计词频（只统计2个以上中文字符的词）
+            const allWords = text.match(/[\u4e00-\u9fa5]{2,}/g) || [];
+            const wordFrequency = {};
+            
+            for (const word of allWords) {
+                wordFrequency[word] = (wordFrequency[word] || 0) + 1;
+            }
+            
+            // 排序并取前20个高频词
+            const sortedWords = Object.entries(wordFrequency)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 20);
+            
+            // 计算得分
+            const scoredKeywords = [];
+            
+            for (const [word, freq] of sortedWords) {
+                let score = freq;
+                
+                // 标题中的词加分
+                for (const heading of headings) {
+                    if (heading.includes(word)) {
+                        score += 5;
+                    }
+                }
+                
+                // 加粗的词加分
+                for (const boldWord of boldWords) {
+                    if (boldWord.includes(word) || word.includes(boldWord)) {
+                        score += 3;
+                    }
+                }
+                
+                // 斜体的词加分
+                for (const italicWord of italicWords) {
+                    if (italicWord.includes(word) || word.includes(italicWord)) {
+                        score += 2;
+                    }
+                }
+                
+                scoredKeywords.push({ word, freq, score });
+            }
+            
+            // 按得分排序
+            scoredKeywords.sort((a, b) => b.score - a.score);
+            
+            return scoredKeywords.slice(0, 10);
+        }
+
+        // ==================== 本地多文档标签与版本时光机功能 ====================
+
+        // 标签页管理
+        class TabManager {
+            constructor() {
+                this.tabs = [];
+                this.activeTabId = null;
+                this.loadFromStorage();
+            }
+            
+            loadFromStorage() {
+                const saved = localStorage.getItem('markdownTabs');
+                if (saved) {
+                    this.tabs = JSON.parse(saved);
+                    if (this.tabs.length > 0) {
+                        this.activeTabId = this.tabs[0].id;
+                    }
+                }
+            }
+            
+            saveToStorage() {
+                localStorage.setItem('markdownTabs', JSON.stringify(this.tabs));
+            }
+            
+            createTab(name = '未命名文档', content = '') {
+                const id = 'tab_' + Date.now();
+                const tab = {
+                    id,
+                    name,
+                    content,
+                    createdAt: new Date().toISOString(),
+                    updatedAt: new Date().toISOString(),
+                    versions: []
+                };
+                
+                this.tabs.push(tab);
+                this.activeTabId = id;
+                this.saveToStorage();
+                
+                return tab;
+            }
+            
+            getActiveTab() {
+                return this.tabs.find(tab => tab.id === this.activeTabId);
+            }
+            
+            getTab(id) {
+                return this.tabs.find(tab => tab.id === id);
+            }
+            
+            switchTab(id) {
+                const tab = this.getTab(id);
+                if (tab) {
+                    this.activeTabId = id;
+                    this.saveToStorage();
+                    return tab;
+                }
+                return null;
+            }
+            
+            updateTabContent(id, content) {
+                const tab = this.getTab(id);
+                if (tab) {
+                    tab.content = content;
+                    tab.updatedAt = new Date().toISOString();
+                    this.saveToStorage();
+                }
+            }
+            
+            updateTabName(id, name) {
+                const tab = this.getTab(id);
+                if (tab) {
+                    tab.name = name;
+                    this.saveToStorage();
+                }
+            }
+            
+            closeTab(id) {
+                const index = this.tabs.findIndex(tab => tab.id === id);
+                if (index !== -1 && this.tabs.length > 1) {
+                    this.tabs.splice(index, 1);
+                    
+                    if (this.activeTabId === id) {
+                        this.activeTabId = this.tabs[Math.max(0, index - 1)].id;
+                    }
+                    
+                    this.saveToStorage();
+                    return true;
+                }
+                return false;
+            }
+            
+            createVersion(tabId, content) {
+                const tab = this.getTab(tabId);
+                if (tab) {
+                    const version = {
+                        id: 'v_' + Date.now(),
+                        content,
+                        createdAt: new Date().toISOString(),
+                        diff: null
+                    };
+                    
+                    // 计算与上一个版本的差异
+                    if (tab.versions.length > 0) {
+                        const lastVersion = tab.versions[tab.versions.length - 1];
+                        version.diff = this.computeDiff(lastVersion.content, content);
+                    }
+                    
+                    tab.versions.push(version);
+                    tab.updatedAt = new Date().toISOString();
+                    
+                    // 最多保存50个版本
+                    if (tab.versions.length > 50) {
+                        tab.versions = tab.versions.slice(-50);
+                    }
+                    
+                    this.saveToStorage();
+                    return version;
+                }
+                return null;
+            }
+            
+            computeDiff(oldText, newText) {
+                const oldLines = oldText.split('\n');
+                const newLines = newText.split('\n');
+                
+                const diff = {
+                    added: [],
+                    removed: [],
+                    changed: []
+                };
+                
+                // 简单的行级别差异比较
+                for (let i = 0; i < Math.max(oldLines.length, newLines.length); i++) {
+                    const oldLine = oldLines[i] || '';
+                    const newLine = newLines[i] || '';
+                    
+                    if (i >= oldLines.length) {
+                        diff.added.push({ line: i + 1, content: newLine });
+                    } else if (i >= newLines.length) {
+                        diff.removed.push({ line: i + 1, content: oldLine });
+                    } else if (oldLine !== newLine) {
+                        diff.changed.push({ 
+                            line: i + 1, 
+                            oldContent: oldLine, 
+                            newContent: newLine 
+                        });
+                    }
+                }
+                
+                return diff;
+            }
+            
+            rollbackToVersion(tabId, versionId) {
+                const tab = this.getTab(tabId);
+                if (tab) {
+                    const version = tab.versions.find(v => v.id === versionId);
+                    if (version) {
+                        // 保存当前状态为新版本
+                        this.createVersion(tabId, tab.content);
+                        
+                        // 回滚到指定版本
+                        tab.content = version.content;
+                        tab.updatedAt = new Date().toISOString();
+                        this.saveToStorage();
+                        
+                        return version;
+                    }
+                }
+                return null;
+            }
+        }
+
+        // 差异可视化
+        function renderDiff(oldText, newText) {
+            const oldLines = oldText.split('\n');
+            const newLines = newText.split('\n');
+            
+            let oldHtml = '';
+            let newHtml = '';
+            
+            const maxLength = Math.max(oldLines.length, newLines.length);
+            
+            for (let i = 0; i < maxLength; i++) {
+                const oldLine = oldLines[i] || '';
+                const newLine = newLines[i] || '';
+                
+                if (i >= oldLines.length) {
+                    // 新增行
+                    oldHtml += `<div class="diff-unchanged">&nbsp;</div>`;
+                    newHtml += `<div class="diff-added">+ ${escapeHtml(newLine)}</div>`;
+                } else if (i >= newLines.length) {
+                    // 删除行
+                    oldHtml += `<div class="diff-removed">- ${escapeHtml(oldLine)}</div>`;
+                    newHtml += `<div class="diff-unchanged">&nbsp;</div>`;
+                } else if (oldLine !== newLine) {
+                    // 修改行
+                    oldHtml += `<div class="diff-removed">- ${escapeHtml(oldLine)}</div>`;
+                    newHtml += `<div class="diff-added">+ ${escapeHtml(newLine)}</div>`;
+                } else {
+                    // 未修改行
+                    oldHtml += `<div class="diff-unchanged">  ${escapeHtml(oldLine)}</div>`;
+                    newHtml += `<div class="diff-unchanged">  ${escapeHtml(newLine)}</div>`;
+                }
+            }
+            
+            return { oldHtml, newHtml };
+        }
+
+        // ==================== UI交互逻辑 ====================
+
+        // 初始化标签页管理器
+        const tabManager = new TabManager();
+        let autoSaveTimer = null;
+        let currentDiffVersion = null;
+
+        // 渲染标签页
+        function renderTabs() {
+            const tabContainer = document.getElementById('tabContainer');
+            const newTabBtn = document.getElementById('newTabBtn');
+            
+            // 移除除了新建按钮之外的所有元素
+            const existingTabs = tabContainer.querySelectorAll('.tab');
+            existingTabs.forEach(tab => tab.remove());
+            
+            // 渲染所有标签页
+            for (const tab of tabManager.tabs) {
+                const tabElement = document.createElement('div');
+                tabElement.className = `tab ${tab.id === tabManager.activeTabId ? 'active' : ''}`;
+                tabElement.dataset.tabId = tab.id;
+                
+                tabElement.innerHTML = `
+                    <span class="tab-name">${escapeHtml(tab.name)}</span>
+                    <button class="tab-close" data-tab-id="${tab.id}">&times;</button>
+                `;
+                
+                // 点击标签页切换
+                tabElement.addEventListener('click', (e) => {
+                    if (!e.target.classList.contains('tab-close')) {
+                        switchToTab(tab.id);
+                    }
+                });
+                
+                // 点击关闭按钮
+                const closeBtn = tabElement.querySelector('.tab-close');
+                closeBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    closeTab(tab.id);
+                });
+                
+                // 插入到新建按钮之前
+                tabContainer.insertBefore(tabElement, newTabBtn);
+            }
+        }
+
+        // 切换到标签页
+        function switchToTab(tabId) {
+            const tab = tabManager.switchTab(tabId);
+            if (tab) {
+                editor.value = tab.content;
+                updatePreview();
+                renderTabs();
+            }
+        }
+
+        // 关闭标签页
+        function closeTab(tabId) {
+            if (tabManager.closeTab(tabId)) {
+                const activeTab = tabManager.getActiveTab();
+                if (activeTab) {
+                    editor.value = activeTab.content;
+                    updatePreview();
+                }
+                renderTabs();
+                showNotification('标签页已关闭');
+            } else {
+                showNotification('至少需要保留一个标签页', 'warning');
+            }
+        }
+
+        // 新建标签页
+        function createNewTab() {
+            const tab = tabManager.createTab('未命名文档', '');
+            editor.value = '';
+            updatePreview();
+            renderTabs();
+            showNotification('已创建新标签页');
+        }
+
+        // 自动保存和版本管理
+        function startAutoSave() {
+            // 当用户停止输入2秒后保存版本
+            editor.addEventListener('input', () => {
+                if (autoSaveTimer) {
+                    clearTimeout(autoSaveTimer);
+                }
+                
+                autoSaveTimer = setTimeout(() => {
+                    const activeTab = tabManager.getActiveTab();
+                    if (activeTab) {
+                        const currentContent = editor.value;
+                        
+                        // 只有内容有变化时才创建新版本
+                        if (currentContent !== activeTab.content) {
+                            tabManager.updateTabContent(activeTab.id, currentContent);
+                            
+                            // 检查是否需要创建版本（内容变化超过5%）
+                            const oldLength = activeTab.content.length;
+                            const newLength = currentContent.length;
+                            const changeRatio = Math.abs(newLength - oldLength) / Math.max(oldLength, 1);
+                            
+                            if (changeRatio > 0.05 || activeTab.versions.length === 0) {
+                                tabManager.createVersion(activeTab.id, currentContent);
+                            }
+                        }
+                    }
+                }, 2000);
+            });
+        }
+
+        // 显示版本历史
+        function showVersionHistory() {
+            const activeTab = tabManager.getActiveTab();
+            if (!activeTab) return;
+            
+            const timeline = document.getElementById('versionTimeline');
+            
+            if (activeTab.versions.length === 0) {
+                timeline.innerHTML = '<p style="color: #9ca3af; text-align: center; padding: 2rem;">暂无版本历史</p>';
+            } else {
+                let html = '';
+                
+                // 从最新到最旧显示
+                for (let i = activeTab.versions.length - 1; i >= 0; i--) {
+                    const version = activeTab.versions[i];
+                    const date = new Date(version.createdAt);
+                    const dateStr = date.toLocaleString('zh-CN', {
+                        year: 'numeric',
+                        month: '2-digit',
+                        day: '2-digit',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+                    
+                    let diffSummary = '';
+                    if (version.diff) {
+                        const { added, removed, changed } = version.diff;
+                        const parts = [];
+                        if (added.length > 0) parts.push(`新增 ${added.length} 行`);
+                        if (removed.length > 0) parts.push(`删除 ${removed.length} 行`);
+                        if (changed.length > 0) parts.push(`修改 ${changed.length} 行`);
+                        diffSummary = parts.join('，');
+                    }
+                    
+                    html += `
+                        <div class="timeline-item" data-version-id="${version.id}">
+                            <h4>版本 ${i + 1}</h4>
+                            <p>${dateStr}</p>
+                            ${diffSummary ? `<p class="diff-summary">${diffSummary}</p>` : ''}
+                            <div class="modal-actions">
+                                <button class="btn-primary view-diff-btn" data-version-id="${version.id}">查看差异</button>
+                                <button class="btn-secondary rollback-btn" data-version-id="${version.id}">回滚</button>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                timeline.innerHTML = html;
+                
+                // 绑定事件
+                timeline.querySelectorAll('.view-diff-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const versionId = btn.dataset.versionId;
+                        showVersionDiff(versionId);
+                    });
+                });
+                
+                timeline.querySelectorAll('.rollback-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const versionId = btn.dataset.versionId;
+                        if (confirm('确定要回滚到此版本吗？当前内容将保存为新版本。')) {
+                            rollbackToVersion(versionId);
+                        }
+                    });
+                });
+            }
+            
+            document.getElementById('versionModal').style.display = 'block';
+        }
+
+        // 显示版本差异
+        function showVersionDiff(versionId) {
+            const activeTab = tabManager.getActiveTab();
+            if (!activeTab) return;
+            
+            const version = activeTab.versions.find(v => v.id === versionId);
+            if (!version) return;
+            
+            currentDiffVersion = versionId;
+            
+            // 找到上一个版本
+            const versionIndex = activeTab.versions.findIndex(v => v.id === versionId);
+            const prevVersion = versionIndex > 0 ? activeTab.versions[versionIndex - 1] : null;
+            
+            const oldContent = prevVersion ? prevVersion.content : '';
+            const newContent = version.content;
+            
+            const { oldHtml, newHtml } = renderDiff(oldContent, newContent);
+            
+            document.getElementById('diffOldVersion').innerHTML = oldHtml;
+            document.getElementById('diffNewVersion').innerHTML = newHtml;
+            
+            const date = new Date(version.createdAt);
+            document.getElementById('diffTitle').textContent = 
+                `版本对比 - ${date.toLocaleString('zh-CN')}`;
+            
+            document.getElementById('versionModal').style.display = 'none';
+            document.getElementById('diffModal').style.display = 'block';
+        }
+
+        // 回滚到版本
+        function rollbackToVersion(versionId) {
+            const activeTab = tabManager.getActiveTab();
+            if (!activeTab) return;
+            
+            const version = tabManager.rollbackToVersion(activeTab.id, versionId);
+            if (version) {
+                editor.value = version.content;
+                updatePreview();
+                
+                document.getElementById('diffModal').style.display = 'none';
+                document.getElementById('versionModal').style.display = 'none';
+                
+                showNotification('已回滚到指定版本');
+            }
+        }
+
+        // 显示AI模态框
+        function showAiModal(title, content) {
+            document.getElementById('aiModalTitle').textContent = title;
+            document.getElementById('aiContent').innerHTML = content;
+            document.getElementById('aiModal').style.display = 'block';
+        }
+
+        // 显示标题检查结果
+        function showHeadingCheck() {
+            const content = editor.value;
+            const issues = checkHeadings(content);
+            
+            let html = '';
+            
+            if (issues.length === 0) {
+                html = `
+                    <div style="text-align: center; padding: 2rem; color: #10b981;">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="48" height="48" style="margin-bottom: 1rem;">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <h3 style="color: #10b981;">标题层级检查通过</h3>
+                        <p style="color: #9ca3af;">所有标题层级符合规范</p>
+                    </div>
+                `;
+            } else {
+                html = `
+                    <div style="margin-bottom: 1rem; color: #f59e0b;">
+                        <h3 style="color: #f59e0b;">发现 ${issues.length} 个问题</h3>
+                    </div>
+                `;
+                
+                for (const issue of issues) {
+                    html += `
+                        <div style="padding: 1rem; background-color: #111827; border-radius: 0.5rem; margin-bottom: 0.75rem; border-left: 3px solid #f59e0b;">
+                            <p style="font-weight: 500; margin-bottom: 0.25rem;">第 ${issue.line} 行</p>
+                            <p style="color: #f59e0b; margin-bottom: 0.5rem;">${issue.message}</p>
+                            <p style="font-family: monospace; font-size: 0.875rem; color: #9ca3af; background-color: #1f2937; padding: 0.5rem; border-radius: 0.25rem;">
+                                ${escapeHtml(issue.content)}
+                            </p>
+                        </div>
+                    `;
+                }
+            }
+            
+            document.getElementById('headingCheckContent').innerHTML = html;
+            document.getElementById('headingCheckModal').style.display = 'block';
+        }
+
+        // ==================== 事件绑定 ====================
+
+        // 初始化标签页
+        function initializeTabs() {
+            if (tabManager.tabs.length === 0) {
+                // 创建默认标签页
+                const defaultContent = editor.value;
+                tabManager.createTab('未命名文档', defaultContent);
+            } else {
+                // 加载第一个标签页
+                const activeTab = tabManager.getActiveTab();
+                if (activeTab) {
+                    editor.value = activeTab.content;
+                    updatePreview();
+                }
+            }
+            
+            renderTabs();
+            startAutoSave();
+        }
+
+        // 绑定智能排版按钮事件
+        document.getElementById('formatAllBtn').addEventListener('click', () => {
+            const content = editor.value;
+            const formatted = smartFormat(content);
+            editor.value = formatted;
+            updatePreview();
+            showNotification('一键智能排版完成');
+        });
+
+        document.getElementById('formatSpacingBtn').addEventListener('click', () => {
+            const content = editor.value;
+            const formatted = fixChineseEnglishSpacing(content);
+            editor.value = formatted;
+            updatePreview();
+            showNotification('中英文混排空格修正完成');
+        });
+
+        document.getElementById('formatPunctuationBtn').addEventListener('click', () => {
+            const content = editor.value;
+            const formatted = normalizePunctuation(content);
+            editor.value = formatted;
+            updatePreview();
+            showNotification('全角半角标点规范完成');
+        });
+
+        document.getElementById('formatIndentBtn').addEventListener('click', () => {
+            const content = editor.value;
+            const formatted = addParagraphIndent(content);
+            editor.value = formatted;
+            updatePreview();
+            showNotification('段落首行缩进完成');
+        });
+
+        document.getElementById('formatEmptyLinesBtn').addEventListener('click', () => {
+            const content = editor.value;
+            const formatted = removeRedundantEmptyLines(content);
+            editor.value = formatted;
+            updatePreview();
+            showNotification('冗余空行去除完成');
+        });
+
+        document.getElementById('formatTableBtn').addEventListener('click', () => {
+            const content = editor.value;
+            const formatted = alignTables(content);
+            editor.value = formatted;
+            updatePreview();
+            showNotification('表格智能对齐完成');
+        });
+
+        document.getElementById('checkHeadingBtn').addEventListener('click', () => {
+            showHeadingCheck();
+        });
+
+        document.getElementById('formatListBtn').addEventListener('click', () => {
+            const content = editor.value;
+            const formatted = normalizeListNesting(content);
+            editor.value = formatted;
+            updatePreview();
+            showNotification('列表嵌套规整完成');
+        });
+
+        // 绑定AI辅助按钮事件
+        document.getElementById('aiPolishBtn').addEventListener('click', () => {
+            const content = editor.value;
+            const suggestions = polishText(content);
+            
+            let html = '';
+            
+            if (suggestions.length === 0) {
+                html = `
+                    <div style="text-align: center; padding: 2rem; color: #10b981;">
+                        <h3 style="color: #10b981;">文案检查完成</h3>
+                        <p style="color: #9ca3af;">未发现明显的优化空间</p>
+                    </div>
+                `;
+            } else {
+                for (const suggestion of suggestions) {
+                    html += `
+                        <div class="ai-suggestions">
+                            <h4>${suggestion.title}</h4>
+                            <p style="color: #9ca3af; margin-bottom: 0.5rem;">${suggestion.description}</p>
+                            <p style="color: #60a5fa; margin-bottom: 0.75rem;">💡 ${suggestion.suggestion}</p>
+                            ${suggestion.examples && suggestion.examples.length > 0 ? `
+                                <div style="background-color: #1f2937; padding: 0.5rem; border-radius: 0.25rem;">
+                                    <p style="color: #9ca3af; font-size: 0.875rem; margin-bottom: 0.25rem;">示例：</p>
+                                    ${suggestion.examples.map(ex => `<p style="color: #e5e7eb; font-size: 0.875rem; font-family: monospace;">${escapeHtml(String(ex))}</p>`).join('')}
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                }
+            }
+            
+            showAiModal('文案润色建议', html);
+        });
+
+        document.getElementById('aiOptimizeBtn').addEventListener('click', () => {
+            const content = editor.value;
+            const suggestions = optimizeSentences(content);
+            
+            let html = '';
+            
+            if (suggestions.length === 0) {
+                html = `
+                    <div style="text-align: center; padding: 2rem; color: #10b981;">
+                        <h3 style="color: #10b981;">语句检查完成</h3>
+                        <p style="color: #9ca3af;">未发现明显的优化空间</p>
+                    </div>
+                `;
+            } else {
+                for (const suggestion of suggestions) {
+                    html += `
+                        <div class="ai-suggestions">
+                            <h4>${suggestion.title}</h4>
+                            <p style="color: #9ca3af; margin-bottom: 0.5rem;">${suggestion.description}</p>
+                            <p style="color: #60a5fa; margin-bottom: 0.75rem;">💡 ${suggestion.suggestion}</p>
+                            ${suggestion.examples && suggestion.examples.length > 0 ? `
+                                <div style="background-color: #1f2937; padding: 0.5rem; border-radius: 0.25rem;">
+                                    ${suggestion.examples.map(ex => `<p style="color: #e5e7eb; font-size: 0.875rem; font-family: monospace;">${escapeHtml(String(ex))}</p>`).join('')}
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                }
+            }
+            
+            showAiModal('语句优化建议', html);
+        });
+
+        document.getElementById('aiSyntaxBtn').addEventListener('click', () => {
+            const content = editor.value;
+            const suggestions = suggestMarkdownSyntax(content);
+            
+            let html = '';
+            
+            if (suggestions.length === 0) {
+                html = `
+                    <div style="text-align: center; padding: 2rem; color: #10b981;">
+                        <h3 style="color: #10b981;">Markdown语法检查完成</h3>
+                        <p style="color: #9ca3af;">文档格式规范</p>
+                    </div>
+                `;
+            } else {
+                for (const suggestion of suggestions) {
+                    html += `
+                        <div class="ai-suggestions">
+                            <h4>${suggestion.title}</h4>
+                            <p style="color: #9ca3af; margin-bottom: 0.5rem;">${suggestion.description}</p>
+                            <p style="color: #60a5fa; margin-bottom: 0.75rem;">💡 ${suggestion.suggestion}</p>
+                            ${suggestion.examples && suggestion.examples.length > 0 ? `
+                                <div style="background-color: #1f2937; padding: 0.5rem; border-radius: 0.25rem;">
+                                    ${suggestion.examples.map(ex => `<p style="color: #e5e7eb; font-size: 0.875rem; font-family: monospace;">${escapeHtml(String(ex))}</p>`).join('')}
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                }
+            }
+            
+            showAiModal('Markdown语法建议', html);
+        });
+
+        document.getElementById('aiSummaryBtn').addEventListener('click', () => {
+            const content = editor.value;
+            const summary = generateSummary(content);
+            
+            const html = `
+                <div style="background-color: #111827; padding: 1rem; border-radius: 0.5rem; border-left: 3px solid #8b5cf6;">
+                    <pre style="white-space: pre-wrap; font-family: inherit; color: #e5e7eb; line-height: 1.8;">${escapeHtml(summary)}</pre>
+                </div>
+            `;
+            
+            showAiModal('内容摘要', html);
+        });
+
+        document.getElementById('aiKeywordsBtn').addEventListener('click', () => {
+            const content = editor.value;
+            const keywords = extractKeywords(content);
+            
+            let html = '';
+            
+            if (keywords.length === 0) {
+                html = `
+                    <div style="text-align: center; padding: 2rem; color: #9ca3af;">
+                        <p>未能提取到有效关键词</p>
+                    </div>
+                `;
+            } else {
+                html = `
+                    <div style="margin-bottom: 1rem;">
+                        <h4 style="color: #e5e7eb; margin-bottom: 0.75rem;">提取的关键词（按重要性排序）</h4>
+                    </div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                `;
+                
+                for (const keyword of keywords) {
+                    html += `
+                        <div style="background-color: #1f2937; padding: 0.5rem 1rem; border-radius: 1rem; border: 1px solid #4b5563;">
+                            <span style="color: #e5e7eb; font-weight: 500;">${escapeHtml(keyword.word)}</span>
+                            <span style="color: #9ca3af; font-size: 0.75rem; margin-left: 0.5rem;">(${keyword.freq}次)</span>
+                        </div>
+                    `;
+                }
+                
+                html += `</div>`;
+            }
+            
+            showAiModal('关键词提取', html);
+        });
+
+        // 绑定版本历史按钮事件
+        document.getElementById('versionBtn').addEventListener('click', () => {
+            showVersionHistory();
+        });
+
+        // 绑定新建标签页按钮事件
+        document.getElementById('newTabBtn').addEventListener('click', () => {
+            createNewTab();
+        });
+
+        // 绑定模态框关闭事件
+        document.getElementById('versionModalClose').addEventListener('click', () => {
+            document.getElementById('versionModal').style.display = 'none';
+        });
+
+        document.getElementById('diffModalClose').addEventListener('click', () => {
+            document.getElementById('diffModal').style.display = 'none';
+        });
+
+        document.getElementById('aiModalClose').addEventListener('click', () => {
+            document.getElementById('aiModal').style.display = 'none';
+        });
+
+        document.getElementById('headingCheckModalClose').addEventListener('click', () => {
+            document.getElementById('headingCheckModal').style.display = 'none';
+        });
+
+        document.getElementById('diffCancelBtn').addEventListener('click', () => {
+            document.getElementById('diffModal').style.display = 'none';
+        });
+
+        document.getElementById('rollbackBtn').addEventListener('click', () => {
+            if (currentDiffVersion && confirm('确定要回滚到此版本吗？当前内容将保存为新版本。')) {
+                rollbackToVersion(currentDiffVersion);
+            }
+        });
+
+        // 点击模态框外部关闭
+        window.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal')) {
+                e.target.style.display = 'none';
+            }
+        });
+
+        // 重写showNotification函数，支持不同类型
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 2000);
+        }
+
+        // 初始化
+        initializeTabs();
     </script>
 </body>
 </html>
