@@ -885,12 +885,34 @@
                         </svg>
                         Clear
                     </button>
-                    <button id="exportBtn">
-                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
-                        </svg>
-                        Export HTML
-                    </button>
+                    <div class="dropdown">
+                        <button id="exportDropdownBtn">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                            </svg>
+                            导出文档
+                        </button>
+                        <div class="dropdown-content">
+                            <button id="exportHtmlBtn">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                                </svg>
+                                导出为 HTML
+                            </button>
+                            <button id="exportMarkdownBtn">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                </svg>
+                                导出为 Markdown
+                            </button>
+                            <button id="exportTextBtn">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                                导出为纯文本
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1227,12 +1249,71 @@ Start typing to see the magic happen! ✨`;
 
         updatePreview();
 
-        exportBtn.addEventListener('click', () => {
+        // 将Markdown转换为纯文本
+        function markdownToPlainText(markdown) {
+            let text = markdown;
+            
+            // 移除代码块
+            text = text.replace(/```[\s\S]*?```/g, '');
+            
+            // 移除行内代码
+            text = text.replace(/`[^`]+`/g, '');
+            
+            // 移除标题标记
+            text = text.replace(/^#{1,6}\s+/gm, '');
+            
+            // 移除加粗和斜体标记
+            text = text.replace(/\*\*\*([^*]+)\*\*\*/g, '$1');
+            text = text.replace(/\*\*([^*]+)\*\*/g, '$1');
+            text = text.replace(/\*([^*]+)\*/g, '$1');
+            text = text.replace(/___([^_]+)___/g, '$1');
+            text = text.replace(/__([^_]+)__/g, '$1');
+            text = text.replace(/_([^_]+)_/g, '$1');
+            
+            // 移除删除线标记
+            text = text.replace(/~~([^~]+)~~/g, '$1');
+            
+            // 移除链接标记，保留链接文本
+            text = text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+            
+            // 移除图片标记
+            text = text.replace(/!\[([^\]]*)\]\([^)]+\)/g, '');
+            
+            // 移除块引用标记
+            text = text.replace(/^>\s*/gm, '');
+            
+            // 移除列表标记
+            text = text.replace(/^\s*[-*+]\s+/gm, '');
+            text = text.replace(/^\s*\d+\.\s+/gm, '');
+            
+            // 移除水平分隔线
+            text = text.replace(/^\s*[-*_]{3,}\s*$/gm, '');
+            
+            // 移除表格标记（简单处理）
+            text = text.replace(/^\|.+\|$/gm, '');
+            
+            // 移除链接定义
+            text = text.replace(/^\s*\[[^\]]+\]:\s*.+$/gm, '');
+            
+            // 移除首行缩进的全角空格
+            text = text.replace(/^　　/gm, '');
+            
+            // 处理多余的空行
+            text = text.replace(/\n{3,}/g, '\n\n');
+            
+            // 移除开头和结尾的空白
+            text = text.trim();
+            
+            return text;
+        }
+
+        // 导出为HTML
+        function exportToHtml() {
             const markdownText = editor.value;
             const htmlContent = parseMarkdown(markdownText);
             
             const fullHtml = `<!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1245,7 +1326,7 @@ Start typing to see the magic happen! ✨`;
             padding: 2rem;
             background-color: #0f172a;
             color: #e2e8f0;
-            line-height: 1.6;
+            line-height: 1.8;
         }
         h1 {
             font-size: 2em;
@@ -1271,6 +1352,7 @@ Start typing to see the magic happen! ✨`;
         p {
             margin-top: 1em;
             margin-bottom: 1em;
+            text-indent: 2em;
         }
         ul, ol {
             margin-top: 1em;
@@ -1367,18 +1449,58 @@ ${htmlContent}
 </body>
 </html>`;
             
-            const blob = new Blob([fullHtml], { type: 'text/html' });
+            const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'markdown-export.html';
+            a.download = 'document.html';
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
             
-            showNotification('HTML exported successfully!');
-        });
+            showNotification('HTML导出成功！');
+        }
+
+        // 导出为Markdown
+        function exportToMarkdown() {
+            const markdownText = editor.value;
+            
+            const blob = new Blob([markdownText], { type: 'text/markdown;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'document.md';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showNotification('Markdown导出成功！');
+        }
+
+        // 导出为纯文本
+        function exportToPlainText() {
+            const markdownText = editor.value;
+            const plainText = markdownToPlainText(markdownText);
+            
+            const blob = new Blob([plainText], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'document.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showNotification('纯文本导出成功！');
+        }
+
+        // 绑定导出按钮事件
+        document.getElementById('exportHtmlBtn').addEventListener('click', exportToHtml);
+        document.getElementById('exportMarkdownBtn').addEventListener('click', exportToMarkdown);
+        document.getElementById('exportTextBtn').addEventListener('click', exportToPlainText);
 
         clearBtn.addEventListener('click', () => {
             if (confirm('Are you sure you want to clear the editor?')) {
@@ -1549,47 +1671,122 @@ ${htmlContent}
             return text;
         }
 
+        // 检查行是否是特殊元素（非段落内容）
+        function isSpecialElement(line) {
+            if (line.trim() === '') return false; // 空行不是特殊元素，但也不是段落内容
+            
+            // 标题
+            if (line.match(/^#{1,6}\s/)) return true;
+            
+            // 无序列表
+            if (line.match(/^\s*[-*+]\s/)) return true;
+            
+            // 有序列表
+            if (line.match(/^\s*\d+\.\s/)) return true;
+            
+            // 块引用
+            if (line.trim().startsWith('>')) return true;
+            
+            // 代码块标记
+            if (line.trim().startsWith('```')) return true;
+            
+            // 表格
+            if (line.trim().startsWith('|')) return true;
+            
+            // 水平分隔线
+            if (line.match(/^\s*[-*_]{3,}\s*$/)) return true;
+            
+            // 链接定义
+            if (line.match(/^\s*\[[^\]]+\]:\s*.+/)) return true;
+            
+            return false;
+        }
+
         // 段落首行缩进
         function addParagraphIndent(text) {
             const lines = text.split('\n');
             const result = [];
             
+            let inCodeBlock = false;
+            let inBlockquote = false;
+            let lastWasParagraph = false;
+            
             for (let i = 0; i < lines.length; i++) {
                 const line = lines[i];
+                const trimmedLine = line.trim();
                 
-                // 跳过空行、标题、列表、代码块等
-                if (line.trim() === '' ||
-                    line.startsWith('#') ||
-                    line.startsWith('- ') ||
-                    line.startsWith('* ') ||
-                    line.startsWith('+ ') ||
-                    line.match(/^\d+\./) ||
-                    line.startsWith('>') ||
-                    line.startsWith('```') ||
-                    line.startsWith('    ') ||
-                    line.startsWith('\t') ||
-                    line.startsWith('|')) {
+                // 检查代码块状态
+                if (trimmedLine.startsWith('```')) {
+                    inCodeBlock = !inCodeBlock;
                     result.push(line);
+                    lastWasParagraph = false;
                     continue;
                 }
                 
-                // 检查是否是段落的开始（上一行是空行或标题或列表等）
-                const prevLine = i > 0 ? lines[i - 1] : '';
-                const isParagraphStart = i === 0 || 
-                    prevLine.trim() === '' || 
-                    prevLine.startsWith('#') || 
-                    prevLine.startsWith('- ') || 
-                    prevLine.startsWith('* ') || 
-                    prevLine.startsWith('+ ') || 
-                    prevLine.match(/^\d+\./) || 
-                    prevLine.startsWith('>') || 
-                    prevLine.startsWith('```');
+                // 在代码块中，不做任何处理
+                if (inCodeBlock) {
+                    result.push(line);
+                    lastWasParagraph = false;
+                    continue;
+                }
                 
-                if (isParagraphStart && !line.startsWith('　') && !line.startsWith('  ')) {
+                // 处理空行
+                if (trimmedLine === '') {
+                    result.push(line);
+                    lastWasParagraph = false;
+                    continue;
+                }
+                
+                // 检查是否是特殊元素
+                if (isSpecialElement(line)) {
+                    result.push(line);
+                    lastWasParagraph = false;
+                    continue;
+                }
+                
+                // 检查是否已经有缩进
+                if (line.startsWith('　　') || line.startsWith('  ') || line.startsWith('　 ') || line.startsWith(' 　')) {
+                    result.push(line);
+                    lastWasParagraph = true;
+                    continue;
+                }
+                
+                // 检查是否是段落的开始
+                let isParagraphStart = false;
+                
+                if (i === 0) {
+                    // 文档的第一行，如果不是特殊元素，就是段落开始
+                    isParagraphStart = true;
+                } else {
+                    const prevLine = lines[i - 1];
+                    const prevTrimmed = prevLine.trim();
+                    
+                    // 上一行是空行
+                    if (prevTrimmed === '') {
+                        isParagraphStart = true;
+                    }
+                    // 上一行是特殊元素
+                    else if (isSpecialElement(prevLine)) {
+                        isParagraphStart = true;
+                    }
+                    // 上一行是代码块标记
+                    else if (prevTrimmed.startsWith('```')) {
+                        isParagraphStart = true;
+                    }
+                    // 上一行不是段落（即上一行也被跳过了）
+                    else if (!lastWasParagraph) {
+                        isParagraphStart = true;
+                    }
+                }
+                
+                if (isParagraphStart) {
                     // 添加两个全角空格作为首行缩进
                     result.push('　　' + line);
+                    lastWasParagraph = true;
                 } else {
+                    // 不是段落开始，保持原样
                     result.push(line);
+                    lastWasParagraph = true;
                 }
             }
             
@@ -1598,11 +1795,23 @@ ${htmlContent}
 
         // 冗余空行去除
         function removeRedundantEmptyLines(text) {
-            // 将多个连续空行替换为单个空行
-            text = text.replace(/\n{3,}/g, '\n\n');
+            // 首先，将所有只包含空白字符的行转换为真正的空行
+            text = text.replace(/^[ \t]+$/gm, '');
             
-            // 移除开头和结尾的空行
-            text = text.trim();
+            // 处理连续空行：将多个连续空行替换为单个空行
+            // 使用更健壮的正则表达式，处理各种换行符组合
+            text = text.replace(/\n\s*\n\s*\n/g, '\n\n');
+            
+            // 再次处理，确保所有多余的空行都被移除
+            while (text.includes('\n\n\n')) {
+                text = text.replace(/\n\n\n+/g, '\n\n');
+            }
+            
+            // 移除开头的空行和空白字符
+            text = text.replace(/^\s*\n/, '');
+            
+            // 移除结尾的空行和空白字符
+            text = text.replace(/\n\s*$/, '');
             
             return text;
         }
